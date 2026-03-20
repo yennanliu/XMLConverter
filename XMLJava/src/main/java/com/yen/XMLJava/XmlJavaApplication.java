@@ -34,6 +34,16 @@ public class XmlJavaApplication {
         testCases.add(new TestCase("<root><a>1</a><b>2</b><c>3</c></root>", true));
         testCases.add(new TestCase("<People age=\"1\">hello world</People age=\"1\">", true));
 
+        // more tests
+        testCases.add(new TestCase("1", true));
+        testCases.add(new TestCase("<>", false));
+        testCases.add(new TestCase("<><>", false));
+        testCases.add(new TestCase("<></>", true));
+        testCases.add(new TestCase("\"1\"", false));
+        testCases.add(new TestCase("<a><b><c><e>content</d></c></b></a>", false));
+        testCases.add(new TestCase("<People age=\"1\">hello world</People age=\"2\">", false));
+
+
         return testCases;
     }
 
